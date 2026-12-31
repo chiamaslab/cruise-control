@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="992" viewBox="0 0 1200 992" role="img" aria-labelledby="title desc">
+  <title id="title">How the cruise controller switches the two accelerator pedal signals</title>
+  <desc id="desc">Conceptual bench design, shown with cruise engaged. The ADC reads both accelerator pedal position sensors. One relay, K1, switches both engine computer inputs together. At rest it passes the two pedal signals through. When switched, it disconnects both pedal signals from the engine computer and selects the two voltages from the cruise board's DAC. The engine computer operates the throttle motor and receives throttle position feedback independently.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; font-size: 20px; fill: #18334b }
+      .title { font-size: 34px; font-weight: bold; letter-spacing: -.6px }
+      .head { font-weight: bold; font-size: 23px }
+      .label { font-weight: bold; font-size: 20px }
+      .note { fill: #40586e; font-size: 18px }
+      .small { font-size: 17px; font-weight: bold; letter-spacing: .9px }
+      .blue { fill: #1260ad }
+      .orange { fill: #aa4408 }
+      .teal { fill: #006b61 }
+      .pedal, .dac, .wire, .mode, .mech { fill: none; stroke-linejoin: round; stroke-linecap: round }
+      .pedal { stroke: #1467bb; stroke-width: 4.5 }
+      .dac { stroke: #d1570b; stroke-width: 5 }
+      .wire { stroke: #28455e; stroke-width: 3.2 }
+      .mode { stroke: #007b6e; stroke-width: 3.5; stroke-dasharray: 7 6 }
+      .mech { stroke: #526778; stroke-width: 2.5; stroke-dasharray: 5 5 }
+      .metal { stroke: #294761; stroke-width: 2.5; stroke-linejoin: round; fill: url(#steel) }
+      .device { fill: #fdfefe; stroke: #3a586c; stroke-width: 2.2 }
+    </style>
+    <linearGradient id="steel" x1="0" y1="0" x2="0.9" y2="1">
+      <stop stop-color="#f4f9fc"/><stop offset=".55" stop-color="#d0dee8"/><stop offset="1" stop-color="#a8bdcd"/>
+    </linearGradient>
+    <linearGradient id="rubber" x1="0" y1="0" x2="1" y2=".4">
+      <stop stop-color="#49647a"/><stop offset="1" stop-color="#20394f"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#28455e"/>
+    </marker>
+    <marker id="select" markerWidth="6" markerHeight="6" refX="5.6" refY="3" orient="auto">
+      <path d="M0 0 6 3 0 6Z" fill="#007b6e"/>
+    </marker>
+    <g id="bolt">
+      <circle r="6" fill="#f5fafc" stroke="#4f687a" stroke-width="2"/>
+      <path d="M-3 0H3" stroke="#4f687a" stroke-width="2"/>
+    </g>
+    <g id="plug">
+      <path class="metal" d="M0 -19H22V-25H42V25H22V19H0Z"/>
+      <path d="M7 -18V18M14 -18V18M28 -23V23M35 -23V23" stroke="#516b80" stroke-width="3"/>
+    </g>
+    <g id="contact">
+      <circle r="7" stroke="#1467bb" stroke-width="3.5" fill="white"/>
+      <circle cy="52" r="7" stroke="#b4490a" stroke-width="3.5" fill="#fff1e3"/>
+      <path d="M122 26 0 52" class="dac" style="stroke-width:7"/>
+      <circle cx="122" cy="26" r="7" fill="#d1570b" stroke="#a44208" stroke-width="2.5"/>
+    </g>
+    <g id="chip">
+      <path d="M-68 -30H68M-68 -15H68M-68 0H68M-68 15H68M-68 30H68" stroke="#597788" stroke-width="6"/>
+      <rect class="device" x="-61" y="-46" width="122" height="92" rx="7"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="992" rx="16" fill="white"/>
+  <text x="29" y="48" class="title">Which signals reach the engine computer?</text>
+  <rect x="932" y="16" width="239" height="42" rx="21" fill="#fff0df" stroke="#d96b27" stroke-width="1.5"/>
+  <text x="1052" y="43" class="small orange" text-anchor="middle">CRUISE ENGAGED</text>
+  <text x="30" y="83">K1 switches both lines together. The board still reads the pedal while the engine computer receives the DAC signals.</text>
+  <path class="pedal" d="M31 119H76"/><text x="88" y="126" class="label blue">Pedal signals</text>
+  <path class="dac" d="M302 119H347"/><text x="359" y="126" class="label orange">Cruise signals</text>
+  <path class="mode" d="M592 119H637"/><text x="649" y="126" class="label teal">Relay control</text>
+  <path class="wire" d="M873 119H918" marker-end="url(#arrow)"/><text x="930" y="126" class="label">Other signals</text>
+
+  <!-- Accelerator pedal assembly and its two position-sensor outputs. -->
+  <text x="29" y="178" class="head">Accelerator pedal</text>
+  <g transform="translate(0 4)">
+    <path class="metal" d="M61 221 78 189H146L186 212V300L161 328H87L61 296Z"/>
+    <rect x="146" y="201" width="49" height="126" rx="7" fill="#e2edfa" stroke="#295884" stroke-width="2.5"/>
+    <path d="M165 218H198V244H165ZM165 282H198V308H165Z" fill="#5586b8" stroke="#224566" stroke-width="2"/>
+    <path class="pedal" d="M198 231H216V210H245M198 295H216V336H245"/>
+    <circle cx="102" cy="251" r="41" class="metal"/>
+    <path d="M101 249 90 320 119 372" fill="none" stroke="#182e41" stroke-width="26" stroke-linejoin="round"/>
+    <path d="M101 249 90 320 119 372" fill="none" stroke="#647e92" stroke-width="15" stroke-linejoin="round"/>
+    <circle cx="102" cy="251" r="20" fill="#96afc1" stroke="#25415a" stroke-width="3"/>
+    <use href="#bolt" x="102" y="251"/><use href="#bolt" x="133" y="202"/>
+    <g transform="translate(115 386) rotate(-23)">
+      <rect x="-35" y="-54" width="70" height="114" rx="14" fill="url(#rubber)" stroke="#172f44" stroke-width="3"/>
+      <path d="M-22 -39H22M-22 -22H22M-22 -5H22M-22 12H22M-22 29H22M-22 46H22" stroke="#8ba1b1" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <text x="112" y="478" text-anchor="middle" class="note">Two position sensors</text>
+
+  <!-- The contact positions are the intended energized state. The filled
+       junctions are signal taps. Wire hops indicate no connection. -->
+  <rect x="497" y="149" width="260" height="324" rx="12" fill="#f4f7fa" stroke="#73899b" stroke-width="2"/>
+  <text x="627" y="180" text-anchor="middle" class="head">K1 · two-pole relay</text>
+  <path class="pedal" d="M244 214H568M244 340H568"/>
+  <text x="267" y="201" class="label blue">APP1</text>
+  <text x="289" y="327" class="label blue">APP2</text>
+  <path class="dac" d="M386 556V352C368 350 368 330 386 328V266H568M435 556V392H568" style="stroke:#fff;stroke-width:12"/>
+  <path class="dac" d="M386 556V352C368 350 368 330 386 328V266H568M435 556V392H568"/>
+  <text x="510" y="253" class="label orange">DAC A</text>
+  <text x="510" y="379" class="label orange">DAC B</text>
+  <path class="dac" d="M690 240H869M690 366H869"/>
+  <path class="mech" d="M629 253V426"/>
+  <use href="#contact" x="568" y="214"/>
+  <use href="#contact" x="568" y="340"/>
+  <text x="649" y="302" class="note">Linked</text>
+  <text x="649" y="323" class="note">contacts</text>
+  <rect x="595" y="424" width="68" height="32" rx="2" fill="#d5f3ec" stroke="#007b6e" stroke-width="2.5"/>
+  <path d="M597 454 661 426" stroke="#007b6e" stroke-width="2.5"/>
+  <text x="676" y="447" class="note teal">Coil</text>
+  <text x="810" y="226" text-anchor="middle" class="label orange">Input 1</text>
+  <text x="810" y="352" text-anchor="middle" class="label orange">Input 2</text>
+
+  <!-- Vehicle-side engine computer, actuator and position feedback. -->
+  <text x="1018" y="178" text-anchor="middle" class="head">Engine computer</text>
+  <use href="#plug" x="868" y="240"/><use href="#plug" x="868" y="366"/>
+  <path class="metal" d="M910 198H1142V217H1164V242H1142V361H1164V386H1142V409H910Z"/>
+  <use href="#bolt" x="1153" y="229"/><use href="#bolt" x="1153" y="374"/>
+  <rect x="921" y="210" width="209" height="187" rx="5" fill="#d6e2ec" stroke="#6c8599" stroke-width="2"/>
+  <path d="M937 222V385M953 222V385M969 222V385M985 222V385M1001 222V385M1017 222V385M1033 222V385M1049 222V385M1065 222V385M1081 222V385M1097 222V385M1113 222V385"
+        stroke="#91aaba" stroke-width="7" stroke-linecap="round"/>
+  <rect x="939" y="262" width="173" height="83" rx="5" fill="#213d56"/>
+  <text x="1026" y="297" style="fill:#fff;font-weight:bold;font-size:28px" text-anchor="middle">ECU</text>
+  <text x="1026" y="325" style="fill:#fff;font-size:18px" text-anchor="middle">Reads both inputs</text>
+  <path class="wire" d="M934 410V439H899V585" marker-end="url(#arrow)"/>
+  <path class="wire" d="M1120 589V411" marker-end="url(#arrow)"/>
+  <g text-anchor="end">
+    <text x="884" y="477" class="label">Motor</text>
+    <text x="884" y="501" class="label">command</text>
+    <text x="1104" y="477" class="label">Throttle angle</text>
+    <text x="1104" y="501" class="label">feedback</text>
+  </g>
+  <g transform="translate(1018 637)">
+    <rect x="-157" y="-49" width="96" height="98" rx="14" class="metal"/>
+    <path d="M-147 -46V46M-132 -46V46M-117 -46V46" stroke="#718a9d" stroke-width="3"/>
+    <rect x="64" y="-49" width="86" height="98" rx="12" class="metal"/>
+    <path d="M-85 -57Q-92 -91 -56 -83L-34 -78H34L57 -84Q91 -92 85 -54L78 -32V32L85 53Q91 90 55 84L33 78H-33L-55 84Q-91 90 -85 54L-78 31V-32Z" class="metal"/>
+    <use href="#bolt" x="-70" y="-69"/><use href="#bolt" x="70" y="-69"/>
+    <use href="#bolt" x="-70" y="69"/><use href="#bolt" x="70" y="69"/>
+    <circle r="72" fill="#1c344a" stroke="#728fa5" stroke-width="6"/>
+    <ellipse rx="68" ry="32" fill="#e7b252" stroke="#ffdb8a" stroke-width="3"/>
+    <rect x="-74" y="-6" width="148" height="12" class="metal"/>
+    <use href="#bolt" x="-29"/><use href="#bolt" x="29"/>
+    <text x="-119" y="7" text-anchor="middle" class="label" stroke="#d7e4eb" stroke-width="5" paint-order="stroke">Motor</text>
+    <text x="116" y="7" text-anchor="middle" class="label">TPS</text>
+  </g>
+  <text x="1018" y="753" text-anchor="middle" class="head">Electronic throttle body</text>
+  <text x="1018" y="779" text-anchor="middle" class="note">The ECU controls the throttle plate.</text>
+
+  <!-- Cruise board. The sketch omits supplies, references and driver circuitry. -->
+  <rect x="26" y="505" width="743" height="273" rx="14" fill="#ebf6f5" stroke="#44847e" stroke-width="2"/>
+  <circle cx="45" cy="523" r="6" fill="white" stroke="#87aaa5" stroke-width="2"/>
+  <circle cx="750" cy="759" r="6" fill="white" stroke="#87aaa5" stroke-width="2"/>
+  <path class="pedal" d="M250 214V328C232 330 232 350 250 352V555M299 340V555" style="stroke:#fff;stroke-width:12"/>
+  <path class="pedal" d="M250 214V328C232 330 232 350 250 352V555M299 340V555"/>
+  <circle cx="250" cy="214" r="6.5" fill="#1467bb"/><circle cx="299" cy="340" r="6.5" fill="#1467bb"/>
+  <path class="dac" d="M386 508V555M435 508V555"/>
+  <path class="mode" d="M629 555V459" marker-end="url(#select)"/>
+  <text x="641" y="531" class="note teal">Via driver</text>
+  <g text-anchor="middle">
+    <use href="#chip" x="273" y="601"/>
+    <use href="#chip" x="423" y="601"/>
+    <use href="#chip" x="629" y="601"/>
+    <text x="273" y="584" class="small blue">MCP3008</text>
+    <text x="273" y="611" class="head">ADC</text>
+    <text x="273" y="635" class="note">Read inputs</text>
+    <text x="423" y="584" class="small orange">MCP4922</text>
+    <text x="423" y="611" class="head">DAC</text>
+    <text x="423" y="635" class="note">Set voltages</text>
+    <text x="629" y="596" class="head">ESP32</text>
+    <text x="629" y="625" class="note">Cruise logic</text>
+  </g>
+  <path class="wire" d="M560 601H492" marker-end="url(#arrow)"/>
+  <path class="wire" d="M273 648V682H598V650" marker-end="url(#arrow)"/>
+  <text x="526" y="584" class="note" text-anchor="middle">SPI</text>
+  <text x="435" y="674" class="note" text-anchor="middle">Sensor readings</text>
+  <path d="M55 572 117 578 120 598 55 602Q46 589 55 572Z" fill="#324f66" stroke="#19344d" stroke-width="2"/>
+  <path d="M118 587H155" stroke="#26445e" stroke-width="10"/>
+  <text x="49" y="630" class="note">Cruise stalk</text>
+  <path class="wire" d="M155 587H201" marker-end="url(#arrow)"/>
+  <path class="wire" d="M155 716H663V650" marker-end="url(#arrow)"/>
+  <path d="M50 716H60V694H79V716H99V694H118V716H138V694H154V716" class="wire"/>
+  <text x="48" y="747" class="note">Speed pulses</text>
+  <text x="723" y="756" text-anchor="end" class="label teal">ESP32 cruise board</text>
+
+  <!-- Simplified single-pole views show the position of each linked switch. -->
+  <rect x="26" y="806" width="1148" height="132" rx="11" fill="#f1f5f9"/>
+  <path d="M597 821V921" stroke="#b6c6d3" stroke-width="2"/>
+  <g transform="translate(48 850)">
+    <text x="0" y="0" class="label blue">Manual</text>
+    <text x="0" y="34">Both pedal signals</text>
+    <text x="0" y="60">pass through K1.</text>
+    <text x="281" y="2" text-anchor="end" class="label blue">Pedal</text>
+    <text x="281" y="59" text-anchor="end" class="label orange">DAC</text>
+    <path d="M292 -5H350L429 23H477" class="pedal"/>
+    <path d="M292 52H350" class="dac"/>
+    <circle cx="350" cy="-5" r="6.5" fill="#1467bb"/><circle cx="350" cy="52" r="6.5" fill="white" stroke="#d1570b" stroke-width="3"/>
+    <circle cx="429" cy="23" r="6.5" fill="#1467bb"/>
+    <text x="486" y="30" class="label">ECU</text>
+  </g>
+  <g transform="translate(622 850)">
+    <text x="0" y="0" class="label orange">Cruise engaged</text>
+    <text x="0" y="34">Both DAC signals</text>
+    <text x="0" y="60">pass through K1.</text>
+    <text x="281" y="2" text-anchor="end" class="label blue">Pedal</text>
+    <text x="281" y="59" text-anchor="end" class="label orange">DAC</text>
+    <path d="M292 -5H350" class="pedal"/>
+    <path d="M292 52H350L429 23H477" class="dac"/>
+    <circle cx="350" cy="-5" r="6.5" fill="white" stroke="#1467bb" stroke-width="3"/>
+    <circle cx="350" cy="52" r="6.5" fill="#d1570b"/><circle cx="429" cy="23" r="6.5" fill="#d1570b"/>
+    <text x="486" y="30" class="label">ECU</text>
+  </g>
+  <text x="600" y="972" class="note" text-anchor="middle">Bench concept only. The harness, ADC taps and relay driver are unverified. Supply and return lines are omitted.</text>
+</svg>

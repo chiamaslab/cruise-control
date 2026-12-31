@@ -5,6 +5,19 @@ An experimental cruise controller built around Toyota Land Cruiser speed pulses,
 > [!WARNING]
 > **Bench prototype only. Keep it disconnected from a vehicle.** The ESP-IDF code has no brake input handling or timeout for lost speed pulses. It derives both outputs from one command without checking that the two pedal sensors agree.
 
+## How the pedal signals reach the engine computer
+
+The pedal sends two voltages that represent **accelerator pedal position (APP)**. The proposed cruise board sits between the pedal and the engine computer (ECU). A single relay, **K1**, has two linked switches, one for each signal.
+
+[![Pedal and relay schematic. In cruise mode K1 opens both blue pedal paths and connects the orange DAC outputs to the ECU. The ECU controls the throttle motor and receives throttle position feedback.](board%20design/pedal-signal-path.svg)](board%20design/pedal-signal-path.svg)
+
+- **Manual, including Cancel.** K1 passes APP1 and APP2 directly to the ECU. The board's analog-to-digital converter (ADC) reads both signals in parallel.
+- **Cruise engaged.** K1 disconnects both pedal signals from the ECU and selects outputs A and B from the board's digital-to-analog converter (DAC). The ESP32 still reads the pedal. It calculates both output voltages from a single command.
+
+The ECU controls the throttle motor. The **throttle position sensor (TPS)** reports the throttle plate angle back to the ECU. K1 switches only the pedal signals, leaving that motor and sensor circuit separate.
+
+The illustration shows the intended signal paths with cruise engaged. The [draft schematic](board%20design/Cruise-control_schematic003.png) shows K1 at rest and leaves the external harness, ADC connections, and coil driver incomplete. The illustration uses the DAC name from the [MCP4922 example](spi_mcp4922_hello_world/main/app_main.c). The draft labels IC2 as MCP9422.
+
 ## How cruise control holds speed
 
 Imagine pressing **Set** on a level road, then starting up a hill. The hill slows the vehicle, so the speed sensor sends fewer pulses per second. The ESP32 compares that reading with the saved target and adjusts the pedal request. Each new speed reading tells it how well the last adjustment worked. This is **negative feedback**.
