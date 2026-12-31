@@ -5,6 +5,22 @@ An experimental cruise controller built around Toyota Land Cruiser speed pulses,
 > [!WARNING]
 > **Bench prototype only. Keep it disconnected from a vehicle.** The ESP-IDF code has no brake input handling or timeout for lost speed pulses. It derives both outputs from one command without checking that the two pedal sensors agree.
 
+## How cruise control holds speed
+
+Imagine pressing **Set** on a level road, then starting up a hill. The hill slows the vehicle, so the speed sensor sends fewer pulses per second. The ESP32 compares that reading with the saved target and adjusts the pedal request. Each new speed reading tells it how well the last adjustment worked. This is **negative feedback**.
+
+[![Closed-loop cruise control schematic. A hill drops the measured frequency from 50 to 48 Hz. The controller responds to the 2 Hz error by increasing the pedal request. As speed recovers, the request stays higher to sustain the climb.](board%20design/speed-feedback.svg)](board%20design/speed-feedback.svg)
+
+The **PID controller** combines three pieces of information.
+
+| Term | What it measures | In the hill example |
+| --- | --- | --- |
+| **P** · Proportional | How far is speed from the target? | The 50 Hz target minus the 48 Hz reading gives a +2 Hz error. |
+| **I** · Integral | How much error has accumulated over time? | A persistent shortfall builds up extra pedal demand. That extra demand can remain when speed recovers. |
+| **D** · Derivative | How fast is measured speed changing? | Falling speed adds to the request. Rising speed reduces it, helping limit overshoot. |
+
+The prototype's outputs are two voltages that represent accelerator pedal position. In the example, the engine computer interprets them as a request for more power. The dashed vehicle block and the curves illustrate an idealized response. For the force balance behind the example, see the [University of Michigan cruise control model](https://ctms.engin.umich.edu/CTMS/index.php?example=CruiseControl&section=SystemModeling).
+
 ## How the controller works
 
 The ESP32 measures the time between speed pulses and tracks a target frequency in **hertz**. The power switch makes cruise control available. Pressing **Set** captures the current frequency and starts the PID loop.

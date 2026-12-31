@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="824" viewBox="0 0 1100 824" role="img" aria-labelledby="title desc">
+  <title id="title">How cruise control responds to a hill</title>
+  <desc id="desc">SET stores a target of 50 speed pulses per second. A hill slows the vehicle to 48 pulses per second. The ESP32 subtracts 48 from 50 and feeds the positive 2 hertz error to the PID controller. It raises the pedal request through two analog outputs. Speed pulses return to the ESP32 for the next comparison. In the illustrative response, speed recovers while the pedal request stays higher to sustain the climb.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" viewBox="0 0 9 9">
+      <path fill="#203b55" d="M0 0 9 4.5 0 9Z"/>
+    </marker>
+    <marker id="return" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" viewBox="0 0 9 9">
+      <path fill="#007669" d="M0 0 9 4.5 0 9Z"/>
+    </marker>
+    <marker id="request" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" viewBox="0 0 9 9">
+      <path fill="#b54b0a" d="M0 0 9 4.5 0 9Z"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #18354e; font-size: 19px }
+      .title { font-size: 34px; font-weight: bold; letter-spacing: -0.7px }
+      .head { font-size: 23px; font-weight: bold }
+      .key { font-size: 20px; font-weight: bold }
+      .secondary { fill: #405b70; font-size: 18px }
+      .small { font-size: 16px; font-weight: bold; letter-spacing: 1.3px }
+      .feedback { fill: #007064 }
+      .command { fill: #a74105 }
+      .signal, .measure, .drive { stroke-width: 2.6; fill: none; stroke-linejoin: round }
+      .signal { stroke: #203b55; marker-end: url(#arrow) }
+      .measure { stroke: #007669; marker-end: url(#return) }
+      .drive { stroke: #b54b0a; marker-end: url(#request) }
+      .grid { fill: none; stroke: #c9d7de; stroke-width: 1.5 }
+    </style>
+  </defs>
+
+  <rect width="1100" height="824" fill="#fff" rx="14"/>
+  <text class="title" x="32" y="52">How cruise control responds to a hill</text>
+  <text x="33" y="86">Pressing SET saves the current speed as a pulse frequency. Faster travel produces more pulses per second.</text>
+
+  <!-- The dashed block represents the physical system outside the firmware. -->
+  <rect x="850" y="117" width="224" height="211" rx="10" fill="#f6f8fb" stroke="#71859a" stroke-width="2" stroke-dasharray="7 5"/>
+  <g text-anchor="middle">
+    <text x="962" y="147" class="small">VEHICLE</text>
+    <text x="962" y="175" class="secondary">Engine and drivetrain</text>
+    <path d="M870 277 1054 238" stroke="#60778b" stroke-width="3"/>
+    <path d="M870 281 1054 242V282H870Z" fill="#dfe7ed"/>
+    <g transform="translate(962 258) rotate(-12)">
+      <path d="M-65 -16V-40Q-65 -49 -54 -50L15 -50Q25 -50 32 -41L43 -31L62 -27Q68 -25 68 -19V-12H-65Z"
+            fill="#315881" stroke="#16364f" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-55 -44H-31V-32H-55ZM-26 -44H-4V-32H-26ZM1 -44H15Q20 -44 24 -40L32 -32H1Z" fill="#e6f2fc"/>
+      <path d="M-66 -26H-60V-20H-66Z" fill="#f47650"/>
+      <path d="M59 -24H67V-19H59Z" fill="#ffde7b"/>
+      <path d="M-29 -29V-15M-1 -29V-15M34 -29V-15" stroke="#15364f" stroke-width="1.5"/>
+      <g fill="#16364f" stroke="#f6f8fb" stroke-width="2">
+        <circle cx="-41" cy="-12" r="12"/><circle cx="43" cy="-12" r="12"/>
+      </g>
+      <g fill="#b4cce0"><circle cx="-41" cy="-12" r="5"/><circle cx="43" cy="-12" r="5"/></g>
+    </g>
+    <text x="962" y="310" class="key">The hill adds load</text>
+  </g>
+
+  <!-- Forward path. The circle subtracts the measurement from the reference. -->
+  <g text-anchor="middle">
+    <rect x="28" y="152" width="146" height="100" rx="8" fill="#f4f7fb" stroke="#637c92" stroke-width="2"/>
+    <text x="101" y="190" class="key">SET target</text>
+    <text x="101" y="226" style="font-size:29px;font-weight:bold">50 Hz</text>
+    <path class="signal" d="M174 202H208"/>
+    <circle cx="239" cy="202" r="29" fill="#fff" stroke="#203b55" stroke-width="2.5"/>
+    <path d="M219 182 259 222M259 182 219 222" stroke="#9eafbe" stroke-width="1.7"/>
+    <text x="223" y="209" class="key">+</text>
+    <text x="239" y="227" class="key feedback">−</text>
+    <path class="signal" d="M268 202H369"/>
+    <text x="318" y="183" class="key">Error</text>
+    <text x="318" y="230" class="key">+2 Hz</text>
+
+    <rect x="372" y="143" width="202" height="118" rx="8" fill="#eaf2ff" stroke="#356597" stroke-width="2"/>
+    <text x="473" y="171" class="small" style="fill:#285a90">ESP32</text>
+    <text x="473" y="204" class="head">PID controller</text>
+    <text x="473" y="237" class="command key">Raise the request</text>
+    <path class="drive" d="M574 202H620"/>
+
+    <rect x="623" y="143" width="174" height="118" rx="8" fill="#fff4e7" stroke="#c25b17" stroke-width="2"/>
+    <text x="710" y="171" class="small command">MCP4922 DAC</text>
+    <text x="710" y="204" class="key">Pedal signals</text>
+    <text x="710" y="236" class="secondary">Two voltages</text>
+    <path class="drive" d="M797 202H847"/>
+  </g>
+
+  <!-- Feedback also supplies the derivative term with measured frequency. -->
+  <path class="measure" d="M962 328V390H753"/>
+  <path d="M801 367H814V345H834V367H853V345H873V367H892V345H912V367H925"
+        fill="none" stroke="#007669" stroke-width="3" stroke-linejoin="round"/>
+  <text x="859" y="419" class="key feedback" text-anchor="middle">Speed pulses</text>
+  <rect x="443" y="342" width="307" height="96" rx="8" fill="#e4f6f1" stroke="#168374" stroke-width="2"/>
+  <text x="596" y="373" class="key feedback" text-anchor="middle">ESP32 pulse timer</text>
+  <text x="596" y="402" text-anchor="middle">Pulse interval ≈ 20.8 ms</text>
+  <text x="596" y="426" class="secondary" text-anchor="middle">1 / 0.0208 s ≈ 48 Hz</text>
+  <path class="measure" d="M443 390H239V234"/>
+  <text x="334" y="375" class="key feedback" text-anchor="middle">48 Hz</text>
+  <text x="334" y="417" class="secondary" text-anchor="middle">Measured speed</text>
+  <path class="measure" d="M473 342V264"/>
+  <text x="488" y="307" class="secondary">Rate of speed change (D)</text>
+  <text x="208" y="294" class="key" text-anchor="end">50 − 48 = +2 Hz</text>
+  <text x="208" y="322" class="secondary" text-anchor="end">Below target</text>
+
+  <!-- Aligned qualitative traces share one time axis. -->
+  <path class="grid" d="M32 468H1068"/>
+  <text x="32" y="508" class="head">What happens as the climb continues?</text>
+  <text x="1067" y="507" class="secondary" text-anchor="end">Illustrative response</text>
+  <rect x="316" y="557" width="387" height="206" fill="#f3f7fa"/>
+  <path class="grid" d="M150 557V763H703M150 655H703M150 629H703"/>
+  <path d="M316 554V763" stroke="#758a9b" stroke-width="2" stroke-dasharray="4 5"/>
+  <text x="195" y="546" class="secondary" text-anchor="middle">Level road</text>
+  <text x="316" y="546" class="key" text-anchor="middle">Hill begins</text>
+  <text x="692" y="546" class="secondary" text-anchor="end">Steady climb</text>
+  <text x="133" y="583" class="key" text-anchor="end">50 Hz</text>
+  <text x="133" y="635" class="key feedback" text-anchor="end">48 Hz</text>
+  <path d="M150 576H703" stroke="#203b55" stroke-width="2.4" stroke-dasharray="9 6"/>
+  <path d="M150 576H316C346 576 366 629 411 629S491 591 533 583S608 576 703 576"
+        fill="none" stroke="#007669" stroke-width="5"/>
+  <circle cx="411" cy="629" r="6.5" fill="#007669" stroke="#fff" stroke-width="2"/>
+  <text x="451" y="567" class="secondary" text-anchor="middle">Target</text>
+  <text x="133" y="701" class="key command" text-anchor="end">Pedal</text>
+  <text x="133" y="725" class="key command" text-anchor="end">request</text>
+  <path d="M150 738H316C349 738 370 682 424 682S519 701 595 701H703"
+        fill="none" stroke="#b54b0a" stroke-width="5"/>
+  <path class="signal" d="M150 763H710"/>
+  <text x="427" y="798" class="secondary" text-anchor="middle">Time</text>
+  <text x="744" y="573" class="key feedback">Speed dips, then recovers</text>
+  <text x="744" y="600">The hill slows the vehicle.</text>
+  <text x="744" y="625">Longer gaps between pulses</text>
+  <text x="744" y="650">tell the controller it is too slow.</text>
+  <text x="744" y="696" class="key command">The request stays higher</text>
+  <text x="744" y="723">The engine needs more power</text>
+  <text x="744" y="748">to hold the same speed uphill,</text>
+  <text x="744" y="773">even after the error reaches zero.</text>
+</svg>
