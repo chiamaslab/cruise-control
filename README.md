@@ -7,7 +7,11 @@ An experimental cruise controller built around Toyota Land Cruiser speed pulses,
 
 ## How the controller works
 
-The ESP32 measures the interval between rising edges with its MCPWM capture peripheral. A separate task reads the stalk and pedal through an MCP3008 ADC. The task uses the measured frequency in **hertz** as its speed input and target.
+The ESP32 measures the time between speed pulses and tracks a target frequency in **hertz**. The power switch makes cruise control available. Pressing **Set** captures the current frequency and starts the PID loop.
+
+[![Control flowchart showing the automatic PID path and the manual pedal path feeding a shared dual-channel DAC](board%20design/control-flow.svg)](board%20design/control-flow.svg)
+
+The MCP3008 reads the stalk and both pedal sensors. Only the first sensor (APP1) supplies the manual command. The firmware logs the second (APP2) for diagnostics. In automatic mode, the PID loop can update every 100 ms while the stalk is released.
 
 | Stalk input | Firmware behavior |
 | --- | --- |
@@ -16,7 +20,19 @@ The ESP32 measures the interval between rising edges with its MCPWM capture peri
 | Cancel | Returns to manual mode and retains the last target. |
 | Resume / Accelerate | Restores a saved target. Each press while active raises it by 1 Hz. |
 
-In manual mode the primary output follows the first pedal sensor. In automatic mode the PID loop selects the primary output. Both modes calculate the secondary output from the primary and write the pair to an MCP4922 DAC. See the [firmware notes](cruise-control-idf/README.md) for signal assignments and known limitations.
+## Schematics and board layout
+
+Select a drawing to open it at full resolution. The ESP32 schematic and board layout are unfinished. Several connections are missing, and the layout shows unrouted traces. See the [firmware notes](cruise-control-idf/README.md) for the pin assignments and the GPIO 4 conflict.
+
+| ESP32 schematic · draft | Board layout · draft |
+| :---: | :---: |
+| [<img src="board%20design/Cruise-control_schematic003.png" width="400" alt="ESP32 controller drawing with ADC, DAC and signal relay">](board%20design/Cruise-control_schematic003.png) | [<img src="board%20design/cruise-control_board003.png" width="400" alt="Board showing the component footprints and unrouted connections">](board%20design/cruise-control_board003.png) |
+
+### Stalk resistor-ladder decoder
+
+This earlier circuit used comparators and logic gates to distinguish the stalk positions. The ESP32 version reads the [voltage levels](plots/ADC%20input%20cruise%20control%20stick.png) through the ADC and [decodes them in software](cruise-control-idf/README.md#decoding-the-stalk).
+
+[![Resistor-ladder decoder schematic with LM324 stages, logic gates and a dual timer](board%20design/stalk-decoder.png)](board%20design/stalk-decoder.png)
 
 ## Build the ESP-IDF project
 
@@ -34,11 +50,10 @@ The [setup script](tools/prepare_pid.py) downloads a pinned revision of [GeekFac
 
 The controller and generated PID source have been compiled to ESP32 object files with the linked SDK headers and Xtensa GCC 8.2.0. A full firmware build and hardware operation remain unverified.
 
-## Exploring the hardware and measurements
+## Measurements and experiments
 
 | Area | Files |
 | --- | --- |
-| Board design | [Draft schematic](board%20design/Cruise-control_schematic003.png) and [component layout](board%20design/cruise-control_board003.png) |
 | Speed signal | [Oscilloscope captures](LandCruiser%20speed%20signal/) and [frequency analysis](data/analysis/speed-signal.xlsx) |
 | Cruise stalk | [ADC trace](plots/ADC%20input%20cruise%20control%20stick.png) and [resistor ladder calculations](data/analysis/stalk-resistor-ladder.xlsx) |
 | Pedal and throttle | [CSV measurements](data/), [pedal data](data/analysis/pedal-position.xlsx), [throttle data](data/analysis/throttle.xlsx), and [test plots](plots/) |
