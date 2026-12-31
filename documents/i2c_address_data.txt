@@ -1,0 +1,13 @@
+I2c bus addresses:
+	GPIO 22 = SCL
+	GPIO 21 = SDA
+
+DAC modules (MCP4725 from Adafruit)
+	APP1 = 0x62   (accelerator pedal position)
+	APP2 = 0x63   (accelerator pedal position)
+
+ADC module (GY-ADS1115 / ADS1015)   (not sure which)   (this hasn't worked yet)
+	0x48 = cruise stick data in (from resistor ladder)
+	0x49 = [not used]
+	0x4A = APP1 signal (corresponding to 1st DAC)
+	0x4B = APP2 signal (corresponding to 2nd DAC)

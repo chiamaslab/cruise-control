@@ -1,0 +1,26 @@
+build
+*.swp
+*.old
+.DS_Store
+.vscode/
+~$*
+.env
+.env.*
+__pycache__/
+
+# Local port of the external PID library
+/cruise-control-idf/main/[pP][iI][dD].[ch]
+
+# Local backups, serial logs and reference material
+/cruise-control-idf-backup/
+/error_report*.txt
+/data/data[0-9]*.csv
+/data/*.xlsx
+/LandCruiser speed signal/*.xlsx
+/documents/*
+!/documents/i2c_address_data.txt
+/misc/
+
+# Keep camera files and original captures out of the public tree.
+/pictures/
+/LandCruiser speed signal/[0-9]*.bmp
