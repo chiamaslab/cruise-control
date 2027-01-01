@@ -1,6 +1,8 @@
 # ESP32 cruise control
 
-An experimental cruise controller built around Toyota Land Cruiser speed pulses, a steering-column cruise stalk, and two accelerator pedal position signals. The [ESP-IDF firmware](cruise-control-idf/) measures pulse frequency and uses a PID controller to adjust a pair of analog outputs.
+The original cruise stalk in a **1996 Toyota Land Cruiser** uses an analog resistor ladder. The GM LS V8 fitted to the truck came with a digital engine computer roughly two decades newer. This bench prototype explores how to keep the Toyota controls with the newer engine.
+
+The ESP32 reads the stalk position and measures vehicle speed from the Land Cruiser’s speed pulses. The [ESP-IDF firmware](cruise-control-idf/) uses a PID controller to adjust two analog outputs. The current design switches both accelerator pedal signals through a relay. [Future work](#keeping-the-pedal-connected) explores whether the engine computer can handle cruise control directly.
 
 > [!WARNING]
 > **Bench prototype only. Keep it disconnected from a vehicle.** The ESP-IDF code has no brake input handling or timeout for lost speed pulses. It derives both outputs from one command without checking that the two pedal sensors agree.
@@ -17,6 +19,14 @@ The pedal sends two voltages that represent **accelerator pedal position (APP)**
 The ECU controls the throttle motor. The **throttle position sensor (TPS)** reports the throttle plate angle back to the ECU. K1 switches only the pedal signals, leaving that motor and sensor circuit separate.
 
 The illustration shows the intended signal paths with cruise engaged. The [draft schematic](board%20design/Cruise-control_schematic003.png) shows K1 at rest and leaves the external harness, ADC connections, and coil driver incomplete. The illustration uses the DAC name from the [MCP4922 example](spi_mcp4922_hello_world/main/app_main.c). The draft labels IC2 as MCP9422.
+
+## Keeping the pedal connected
+
+Can the original Toyota stalk request **Set, Resume and Cancel** through a cruise interface supported by the GM engine computer? The goal is to leave both accelerator pedal position signals connected directly to the engine computer at all times, even if the ESP32 loses power. The engine computer would manage speed and throttle control.
+
+The answer depends on the exact engine computer and its calibration. The donor year and engine variant are unconfirmed. The first research step is to identify the controller and check the manufacturer’s documentation for factory cruise support. Any proposal also needs an independent safety review of brake and cancel behavior, driver override, and the response to lost speed data or controller faults.
+
+The current firmware does not implement this approach. The diagrams describe the relay-based bench prototype.
 
 ## How cruise control holds speed
 
